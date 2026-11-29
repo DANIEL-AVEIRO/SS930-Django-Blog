@@ -23,6 +23,7 @@
                         {% else %}
                         <img class="card-img" src="{% static 'images/placeholder.png' %}">
                         {% endif %}
+                        <p class="card-text mb-2">Category : {{post.category.name}}</p>
                         <p class="card-text mb-2">{{post.content}}</p>
                         <p class="text-muted mb-0">{{post.created_at}}</p>
                     </div>

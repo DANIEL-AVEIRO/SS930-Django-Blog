@@ -1,0 +1,41 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block main %}
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0 text-center">Register form</h3>
+        </div>
+    </div>
+    <div class="card-body">
+        <form class="row" method="POST">
+            {% csrf_token %}
+            <div class="mb-3 col-12">
+                <label class="form-label">Username</label>
+                <input type="text" class="form-control" placeholder="Enter username">
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="Enter email">
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Enter password">
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" placeholder="Confirm your password">
+            </div>
+            <div class="mb-3 col-12">
+                <button type="submit" class="btn btn-dark">Submit</button>
+                <a href="{% url 'home' %}" class="btn btn-outline-dark">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

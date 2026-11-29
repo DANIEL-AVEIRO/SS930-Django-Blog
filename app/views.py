@@ -1,15 +1,24 @@
 from django.shortcuts import render, redirect
 from app.models import PostModel, CategoryModel
+from django.db.models import Q
 
 # Create your views here.
 
 
 def index(request):
     posts = PostModel.objects.all().order_by("-created_at")
-    content = {
+    search = request.GET.get("search","")
+    if search:
+        posts = posts.filter(
+            Q(title__icontains=search)
+            | Q(category__name__icontains=search)
+            | Q(content__icontains=search)
+        )
+    context = {
         "posts": posts,
+        "search": search,
     }
-    return render(request, "index.html", content)
+    return render(request, "index.html", context)
 
 
 def post_create(request):
@@ -133,3 +142,6 @@ def category_delete(request, pk):
     if request.method == "POST":
         category.delete()
         return redirect("category_list")
+
+def register(request):
+    return render(request,'register.html')

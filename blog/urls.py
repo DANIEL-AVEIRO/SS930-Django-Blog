@@ -34,6 +34,7 @@ urlpatterns = (
         path("category/create/", views.category_create, name="category_create"),
         path("category/update/<uuid:pk>/", views.category_update, name="category_update"),
         path("category/delete/<uuid:pk>/", views.category_delete, name="category_delete"),
+        path("register/", views.register, name="register"),
     ]
     + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
