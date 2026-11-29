@@ -45,18 +45,22 @@ def post_list(request):
 
 def post_update(request, pk):
     post = PostModel.objects.get(id=pk)
+    categories = CategoryModel.objects.all()
     if request.method == "GET":
         context = {
             "post": post,
+            "categories": categories,
         }
         return render(request, "post_update.html", context)
     if request.method == "POST":
         title = request.POST.get("title")
         content = request.POST.get("content")
         image = request.FILES.get("image")
+        category = request.POST.get("category")
 
         post.title = title
         post.content = content
+        post.category_id = category
         if image:
             if post.image:
                 post.image.delete()
