@@ -16,19 +16,19 @@
             {% csrf_token %}
             <div class="mb-3 col-12">
                 <label class="form-label">Username</label>
-                <input type="text" class="form-control" placeholder="Enter username">
+                <input type="text" name="username" class="form-control" placeholder="Enter username">
             </div>
             <div class="mb-3 col-12">
                 <label class="form-label">Email</label>
-                <input type="email" class="form-control" placeholder="Enter email">
+                <input type="email" name="email" class="form-control" placeholder="Enter email">
             </div>
             <div class="mb-3 col-12">
                 <label class="form-label">Password</label>
-                <input type="password" class="form-control" placeholder="Enter password">
+                <input type="password" name="password" class="form-control" placeholder="Enter password">
             </div>
             <div class="mb-3 col-12">
                 <label class="form-label">Confirm Password</label>
-                <input type="password" class="form-control" placeholder="Confirm your password">
+                <input type="password" name="confirm_password" class="form-control" placeholder="Confirm your password">
             </div>
             <div class="mb-3 col-12">
                 <button type="submit" class="btn btn-dark">Submit</button>

@@ -1,13 +1,16 @@
 from django.shortcuts import render, redirect
 from app.models import PostModel, CategoryModel
 from django.db.models import Q
+from django.contrib import messages
+from django.contrib.auth.models import User
+
 
 # Create your views here.
 
 
 def index(request):
     posts = PostModel.objects.all().order_by("-created_at")
-    search = request.GET.get("search","")
+    search = request.GET.get("search", "")
     if search:
         posts = posts.filter(
             Q(title__icontains=search)
@@ -95,7 +98,6 @@ def post_delete(request, pk):
 def post_details(request):
     return render(request, "post_details.html")
 
-
 def category_create(request):
     if request.method == "GET":
         return render(request, "category_create.html")
@@ -106,6 +108,7 @@ def category_create(request):
             name=name,
         )
         category.save()
+        messages.success(request,"Category create successfully!")
         return redirect("category_list")
 
 
@@ -144,4 +147,23 @@ def category_delete(request, pk):
         return redirect("category_list")
 
 def register(request):
-    return render(request,'register.html')
+    if request.method == "GET":
+        return render(request, "register.html")
+    if request.method == "POST":
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        confirm_password = request.POST.get("confirm_password")
+        
+        if password != confirm_password:
+            messages.warning(request,'Password does not match')
+            return redirect('register')
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+        )
+        user.save()
+        messages.success(request,'Register successfully!')
+        return redirect("login")
