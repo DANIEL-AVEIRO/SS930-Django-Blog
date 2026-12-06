@@ -28,7 +28,7 @@
                         <p class="text-muted mb-0">{{post.created_at}}</p>
                     </div>
                     <div class="card-footer">
-                        <a href="#" class="btn btn-dark">View More</a>
+                        <a href="{% url 'post_details' post.id %}" class="btn btn-dark">View More</a>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@ from app.models import PostModel, CategoryModel
 from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.models import User
-
+from django.contrib.auth import login, authenticate, logout
 
 # Create your views here.
 
@@ -95,8 +95,13 @@ def post_delete(request, pk):
         return redirect("post_list")
 
 
-def post_details(request):
-    return render(request, "post_details.html")
+def post_details(request, pk):
+    post = PostModel.objects.get(id=pk)
+    context = {
+        "post": post,
+    }
+    return render(request, "post_details.html", context)
+
 
 def category_create(request):
     if request.method == "GET":
@@ -108,7 +113,7 @@ def category_create(request):
             name=name,
         )
         category.save()
-        messages.success(request,"Category create successfully!")
+        messages.success(request, "Category create successfully!")
         return redirect("category_list")
 
 
@@ -146,18 +151,22 @@ def category_delete(request, pk):
         category.delete()
         return redirect("category_list")
 
+
 def register(request):
     if request.method == "GET":
+        if request.user.is_authenticated:
+            messages.warning(request, "You're already logged in!")
+            return redirect("home")
         return render(request, "register.html")
     if request.method == "POST":
         username = request.POST.get("username")
         email = request.POST.get("email")
         password = request.POST.get("password")
         confirm_password = request.POST.get("confirm_password")
-        
+
         if password != confirm_password:
-            messages.warning(request,'Password does not match')
-            return redirect('register')
+            messages.warning(request, "Password does not match")
+            return redirect("register")
 
         user = User.objects.create_user(
             username=username,
@@ -165,5 +174,32 @@ def register(request):
             password=password,
         )
         user.save()
-        messages.success(request,'Register successfully!')
+        messages.success(request, "Register successfully!")
         return redirect("login")
+
+
+def login_view(request):
+    if request.method == "GET":
+        if request.user.is_authenticated:
+            messages.warning(request, "You're already logged in!")
+            return redirect("home")
+        return render(request, "login.html")
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(username=username, password=password)
+        # if user is not None:
+        if user:
+            login(request, user)
+            messages.success(request, "Login successfully!")
+            return redirect("home")
+        else:
+            messages.error(request, "Invalid credentials!")
+            return redirect("login")
+
+
+def logout_view(request):
+    logout(request)
+    messages.success(request, "Logout successfully!")
+    return redirect("home")

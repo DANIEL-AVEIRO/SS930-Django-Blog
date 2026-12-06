@@ -29,12 +29,18 @@ urlpatterns = (
         path("post/create/", views.post_create, name="post_create"),
         path("post/update/<uuid:pk>/", views.post_update, name="post_update"),
         path("post/delete/<uuid:pk>/", views.post_delete, name="post_delete"),
-        path("post/details/", views.post_details, name="post_details"),
+        path("post/details/<uuid:pk>/", views.post_details, name="post_details"),
         path("category/list/", views.category_list, name="category_list"),
         path("category/create/", views.category_create, name="category_create"),
-        path("category/update/<uuid:pk>/", views.category_update, name="category_update"),
-        path("category/delete/<uuid:pk>/", views.category_delete, name="category_delete"),
+        path(
+            "category/update/<uuid:pk>/", views.category_update, name="category_update"
+        ),
+        path(
+            "category/delete/<uuid:pk>/", views.category_delete, name="category_delete"
+        ),
         path("register/", views.register, name="register"),
+        path("login/", views.login_view, name="login"),
+        path("logout/", views.logout_view, name="logout"),
     ]
     + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
