@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from app.models import PostModel, CategoryModel
+from app.models import PostModel, CategoryModel, CommentModel
 from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.models import User
@@ -97,8 +97,10 @@ def post_delete(request, pk):
 
 def post_details(request, pk):
     post = PostModel.objects.get(id=pk)
+    comments = CommentModel.objects.filter(post_id=pk).order_by("-created_at")
     context = {
         "post": post,
+        "comments": comments,
     }
     return render(request, "post_details.html", context)
 
@@ -203,3 +205,19 @@ def logout_view(request):
     logout(request)
     messages.success(request, "Logout successfully!")
     return redirect("home")
+
+
+def comment_create(request, post_pk):
+    if request.method == "POST":
+        post = PostModel.objects.get(id=post_pk)
+        author = request.user
+        message = request.POST.get("message")
+
+        comment = CommentModel.objects.create(
+            post_id=post.id,
+            author_id=author.id,
+            message=message,
+        )
+        comment.save()
+        messages.success(request, "Comment Successfully!")
+        return redirect("post_details", post_pk)
