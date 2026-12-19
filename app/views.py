@@ -4,6 +4,9 @@ from django.db.models import Q
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth.decorators import login_required
+
+# permission_required
 
 # Create your views here.
 
@@ -47,6 +50,7 @@ def post_create(request):
         return redirect("post_list")
 
 
+@login_required(login_url="login")
 def post_list(request):
     posts = PostModel.objects.all()
     context = {
@@ -105,7 +109,8 @@ def post_details(request, pk):
     }
     return render(request, "post_details.html", context)
 
-
+from django.contrib.auth.decorators import login_required
+@login_required(login_url="login")
 def category_create(request):
     if request.method == "GET":
         return render(request, "category_create.html")
@@ -118,7 +123,6 @@ def category_create(request):
         category.save()
         messages.success(request, "Category create successfully!")
         return redirect("category_list")
-
 
 def category_list(request):
     categories = CategoryModel.objects.all()
