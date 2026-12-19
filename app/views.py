@@ -109,7 +109,7 @@ def post_details(request, pk):
     }
     return render(request, "post_details.html", context)
 
-from django.contrib.auth.decorators import login_required
+
 @login_required(login_url="login")
 def category_create(request):
     if request.method == "GET":
