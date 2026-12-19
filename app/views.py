@@ -98,6 +98,7 @@ def post_delete(request, pk):
 def post_details(request, pk):
     post = PostModel.objects.get(id=pk)
     comments = CommentModel.objects.filter(post_id=pk).order_by("-created_at")
+    post.viewers.add(request.user)
     context = {
         "post": post,
         "comments": comments,

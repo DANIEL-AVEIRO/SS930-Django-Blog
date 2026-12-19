@@ -22,6 +22,7 @@ class PostModel(models.Model):
     content = models.TextField()
     category = models.ForeignKey(CategoryModel, on_delete=models.CASCADE, null=True)
     image = models.ImageField(upload_to="posts", null=True)
+    viewers = models.ManyToManyField(User)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

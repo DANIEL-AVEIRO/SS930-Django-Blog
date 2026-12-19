@@ -17,6 +17,7 @@
             <div class="card-body">
                 <h5 class="card-title">{{post.title}}</h5>
                 <p class="card-text">{{post.content}}</p>
+                <span class="badge bg-success">Viewers : {{post.viewers.count}}</span>
                 <p class="card-text"><small class="text-muted">Last updated {{post.updated_at}}</small></p>
             </div>
         </div>
@@ -48,7 +49,7 @@
                     <p class="text-muted mb-0">By {{comment.author.username}} at {{comment.created_at}} </p>
                 </div>
                 <div>
-                    {% if condition1 == condition2 %}
+                    {% if request.user.id == comment.author.id %}
                     <a href="#" class="btn btn-warning">Edit</a>
                     <a href="#" class="btn btn-danger">Delete</a>
                     {% endif %}
